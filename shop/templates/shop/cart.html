@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Корзина</title>
+</head>
+<body>
+    <h1>Корзина покупок</h1>
+
+    {% if products %}
+        <table>
+            <tr>
+                <th>Наименование</th>
+                <th>Цена</th>
+            </tr>
+
+            {% for product in products %}
+                <tr>
+                    <td>{{ product.name }}</td>
+                    <td>{{ product.price }} ₽</td>
+                </tr>
+            {% endfor %}
+        </table>
+
+        <h2>Итого: {{ total_price }} ₽</h2>
+    {% else %}
+        <p>Ваша корзина пуста.</p>
+    {% endif %}
+
+    <p><a href="{% url 'index' %}">Вернуться в магазин</a></p>
+</body>
+</html>

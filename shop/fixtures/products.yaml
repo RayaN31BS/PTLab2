@@ -1,15 +1,15 @@
 - model: shop.product
   pk: 1
   fields:
-    name: Стол
-    price: 2000
+    name: "Диван"
+    price: 45000
 - model: shop.product
   pk: 2
   fields:
-    name: Стул
-    price: 1000
+    name: "Кресло"
+    price: 18000
 - model: shop.product
   pk: 3
   fields:
-    name: Табурет
-    price: 500
+    name: "Пуф"
+    price: 7000
