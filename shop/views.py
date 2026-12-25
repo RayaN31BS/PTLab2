@@ -11,12 +11,20 @@ def index(request):
 
 class PurchaseCreate(CreateView):
     model = Purchase
-    fields = ['product', 'person', 'address']
+    fields = ['person', 'address']
 
     def form_valid(self, form):
-        self.object = form.save()
-        return HttpResponse(f'Спасибо за покупку, {self.object.person}!')
+        form.instance.product = get_object_or_404(
+            Product,
+            id=self.kwargs['product_id']
+        )
 
+        self.object = form.save()
+
+        return HttpResponse(
+            f'Спасибо за покупку, {self.object.person}!'
+        )
+    
 def add_to_cart(request, product_id):
     product = get_object_or_404(Product, id=product_id)
 
